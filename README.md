@@ -19,7 +19,7 @@ All algebraic geometry propositions have passed multi-agent adversarial mathemat
 ## Repository Contents
 * `V22_PROPOSAL.txt` — Complete proofs of the elliptic surface lemmas (`L21.2`, `L22.1`–`L22.4`) and 17-route obstruction taxonomy.
 * `AUDIT_V22 (2).txt` — Adversarial mathematical referee report and independent Python verification script.
-* `ErdosStraus_Geometry.txt` — Machine-checked Lean 4 formalization of core algebraic identities and Shioda heights.
+* `ErdosStraus_Geometry.lean` — Machine-checked Lean 4 formalization of core algebraic identities and Shioda heights.
 * `Lean4_Verified_Part1.png` & `Lean4_Verified_Part2.png` — Official Lean 4 Comparator verification certificates.
 
 ## Citation
