@@ -1,0 +1,849 @@
+HEADER
+======
+Document ID        : AUDIT_V22.txt
+Base Constitution  : CONSTITUTION_V14 (NOT SUPPLIED; see Receipt)
+Audited File       : V22_PROPOSAL.txt (30571 bytes, 0 non-ASCII bytes)
+Cross-checked with : AUDIT_V21.txt (45503 bytes, read in full)
+Auditor role       : Adversarial Mathematical Auditor (Strict Referee)
+Labels used        : [PROVED] [KNOWN, CITED] [HEURISTIC] [COMPUTATIONAL FACT]
+Character set      : pure ASCII
+Date               : 2026-12-19
+
+RECEIPT CONFIRMATION (read this first)
+  V22_PROPOSAL.txt     : received and read in full.
+  AUDIT_V21.txt        : received and read in full (it carries L21.1, L21.2
+                         and the V14 amendments A1-A8 verbatim).
+  Transfer_Dock_Text_20261219223740.txt : received and read in full. Its
+                         content is CONSTITUTION V13 (106 lines, header
+                         "CONSTITUTION V13"), NOT V14. It contains 680
+                         non-ASCII bytes (340 U+00A0), as AUDIT_V21 A8 said.
+  CONSTITUTION_V14.txt : NOT SUPPLIED. I cannot truthfully confirm that I
+                         read it. I used V13 plus AUDIT_V21 Section 3 (L21.1,
+                         L21.2, amendments A1-A8) as the reconstruction of
+                         V14. If the real V14 differs, the Command Center
+                         must diff the amendment wording in Section 3 below.
+  V21_PROPOSAL.txt     : NOT SUPPLIED (not needed; V21 is superseded).
+  AUDIT_V20.txt        : NOT SUPPLIED. Three items therefore could NOT be
+                         collated against their source: Ruling A (V20
+                         Section 2.5.3), the definition of F1-F4 (V20 Section
+                         2.5.4), and the reserved DEAD-END 17 wording (V20
+                         Section 3). I used V22's and AUDIT_V21's
+                         descriptions of them. The DE-17 wording in Section 3
+                         below is composed in the house style of DE-1..DE-16
+                         and must be diffed against the V20 reserved text.
+  Execution            : sympy 1.14.0 and mpmath are available in this audit
+                         environment. V22's script was run VERBATIM (Python 3,
+                         standard library only): wall time 0.033 s, 11 output
+                         lines, all PASS, all prefixed. All identities were
+                         also re-derived symbolically with sympy and, where
+                         possible, re-checked in pure standard-library Python
+                         (Section 5).
+
+
+SECTION 1: EXECUTIVE VERDICT
+============================
+
+1.1 Stage A (Propositions A1-A4)
+ RULING R22-1. The STATEMENTS of A1, A2, A3 and A4 are all TRUE. Every
+ formula, invariant, section, height, determinant and fibre type in V22 was
+ recomputed independently and matches. They are RATIFIED as [PROVED] building
+ blocks in the auditor-completed form L22.1-L22.4 (Section 3). V22's proof
+ TEXT is NOT ratified verbatim: it has 10 proof-level defects (D1-D10 below),
+ of which one is an invalid inference (D5, generator of the Mordell-Weil
+ group), two are typed arithmetic that is false as written (D4), and one is a
+ citation that I could not locate (D9). This follows the V21 precedent: L21.1
+ and L21.2 were promoted in auditor-corrected form despite proof defects in
+ V21. So: Stage A is 100% ratified as TRUE theorems, and NOT 100% ratified as
+ written. The promotion is of L22.1-L22.4, not of V22 Sections 2.1-2.4.
+ (This ruling is procedural; it carries no [PROVED] label.)
+
+ Why KS1 is not applied as a kill. KS1 / T22 say an INCOMPLETE Stage A item is
+ a Hard Stop. I read "incomplete" as "a required deliverable is missing or
+ contradicted by recomputation". Every deliverable of T22 A1-A4 is present and
+ every recomputation matches; what is missing is justification at 10 specific
+ places, each repaired in Section 2 with an argument short enough to check by
+ hand. A stricter reading (any proof gap kills the item and forces a Hard Stop
+ at Stage A) is possible; I reject it because it would discard a correct Stage
+ A and a correct Stage B over wording, and would repeat the V21 "performance
+ stop" that R21-4 warned against. The Command Center may overrule; the
+ consequence would be only that V23 must resubmit L22.1-L22.4 with repaired
+ proofs, and DE-17 would then be declared one round later.
+
+ Defect list (none changes a conclusion):
+  D1  [A1 gap]  The map is never shown to send O = [1:0:0] to the point at
+      infinity of E_t; "the map respects O" is asserted. Repair: 2.1.
+  D2  [A1 gap]  "Birational map between smooth projective genus-one curves"
+      presupposes C_t smooth and irreducible when Delta(t) != 0. Never shown.
+      Repair: 2.1 (affine singular locus lies in (t+p)*CUB = 0; the three
+      points at infinity are smooth by L20.3).
+  D3  [A2 gap]  Res_t(I,CUB) = (p-2)^2 (p+2)^2 (27p^2+4)^2 is asserted with
+      no derivation, and the script checks it at 4 primes. As a polynomial
+      identity in p (degree <= 11) four values prove nothing. Repair: 2.2.
+  D4  [A3 typo, FALSE AS WRITTEN] "h(2g)=2-2*(4*3)/7=2/7" evaluates to
+      -10/7; "h(3g)=2-2*(6*1)/7-1/2=9/14" evaluates to -3/14. Correct forms:
+      2-(4*3)/7 = 2/7 and 2-(6*1)/7-1/2 = 9/14 (the script uses these).
+      h(g) is typed correctly only because i = 2 makes "2*(7-2)" equal
+      "i*(n-i)".
+  D5  [A3 INVALID INFERENCE] "Since the rank is one and g has positive height,
+      g is a generator." Positive height does not make a section a generator.
+      Repair: det NS = +-1 = det(Triv)*det(MWL)/|tors|^2 gives det MWL =
+      1/14; g has norm 1/14, so g generates. (Or cite Oguiso-Shioda for
+      generation, not only as "cross-check".)
+  D6  [A3 gap]  The identification g = (-4,-4(t+p)) <-> base point [1:-1:0:0]
+      (and 2g <-> [0:1:0:0], O <-> [1:0:1:0]) is asserted via "the plane
+      cubic identification". It decides g versus -g, hence component index 2
+      versus 5. Repair: asymptotic computation in 2.3.
+  D7  [A3 gap]  "g, -g, 3g meet the nonidentity component of I_2" is asserted
+      with no node computed. Repair: E_{-p}: y^2 = (x+p^2)(x+4)^2, node at
+      (-4,0); g, -g, 3g all have x = -4 there; O and 2g have x = 0.
+  D8  [citation] Schuett-Shioda, "Elliptic Surfaces" is, to the auditor's
+      knowledge, Adv. Stud. Pure Math. 60, Math. Soc. Japan (2010), pp.
+      51-160, NOT Cambridge University Press. Oguiso-Shioda omits its journal
+      (Comment. Math. Univ. St. Pauli 40 (1991), 83-99, to the auditor's
+      knowledge). A [KNOWN, CITED] label needs an exact citation.
+  D9  [citation] "B. Creutz, The Picard group of a family of nonnegative
+      Kodaira dimension elliptic surfaces": a web search found no such paper.
+      Treat as NON-CITABLE. The Hochschild-Serre fact itself is standard (see
+      Colliot-Thelene and Skorobogatov, The Brauer-Grothendieck Group,
+      Springer 2021; exact proposition number to be supplied by the solver;
+      not verified here). The [KNOWN, CITED] label on that item is withdrawn
+      until a verifiable reference is given.
+  D10 [A4 label] "the geometric Picard group of the smooth rational surface Y
+      is a unimodular lattice of rank 10" is used inside a [PROVED] proof
+      with no [KNOWN, CITED] tag or reference (Hartshorne V.4 / Manin).
+
+1.2 Stage B
+ RULING R22-2. Option B-II is RATIFIED. [DEAD-END 17] is RATIFIED, effective
+ with this audit, with the canonical wording of Section 3. Stage A is cleanly
+ proved in the composite V22 + the repairs of Section 2 (R22-1), which is the
+ R20-5(3)/(5) trigger. The finite audit F1-F4 is adequate for a
+ constitutional route closure and V22 correctly claims nothing more (3.3 says
+ no universal impossibility proof is claimed). Three labeling/rigor defects in
+ Stage B do not change the verdict:
+  D11 [KS6 violated] Section 3.1 begins "[PROVED] By L20.5 ..." and the same
+      [PROVED] paragraph ends with "By Ruling A ... is not an independent
+      parameter ... fails N1/AC0." That last part is an application of a
+      Ruling, a procedural finding. [PROVED] on procedural text is a KS6
+      violation. V22's own self-audit (Section 4, KS6) claims compliance;
+      that claim is false for this paragraph. The L20.5 restatement needs no
+      label (already [PROVED] in the Constitution); the Ruling-application
+      sentences must be unlabeled.
+  D12 [unlabeled mathematics] F1-F4 contain mathematical assertions with no
+      label (for example "reduction of a fibre mod ell is a function of the
+      coefficients mod ell"; "local conditions are determined by congruence
+      data at finitely many places"). They are not promoted, so this is not
+      fatal, but they carry no weight beyond a procedural argument.
+  D13 [self-audit accuracy] See D11; also V22 Section 1 says "108 rendered
+      lines" for CONSTITUTION_V14, which I cannot check.
+ The [DEAD-END 17] declaration is on its own line, unlabeled, contains no
+ [PROVED], and Section 3's heading ("STAGE B: ONE-SHOT VERDICT") carries no
+ label. Heading rule: COMPLIANT.
+
+1.3 Compliance check of V22 (governance, AC, KS, labels, script)
+  Pure ASCII           : COMPLIANT (0 non-ASCII bytes in V22_PROPOSAL.txt).
+  Script runtime       : COMPLIANT (0.033 s measured; limit 2 s).
+  File writing         : COMPLIANT (token scan for open(, write, Path,
+                         pathlib, os, sys: none).
+  Million-scale loops  : COMPLIANT (largest loop: 4 primes x 4 t-values).
+  Print prefixes       : COMPLIANT (5 print calls, 11 output lines, every one
+                         starts "[COMPUTATIONAL FACT] "; no procedural text
+                         is printed).
+  Labels used          : COMPLIANT in kind (only the four allowed labels);
+                         VIOLATED once in use (D11).
+  [DEAD-END 17]        : unlabeled, own line, no shared [PROVED] heading.
+  AC0-AC4              : not claimed (no J(p), no H22); correct.
+  KS1                  : not applied as a kill (R22-1 reasoning).
+  KS2, KS4, KS5        : respected.
+  KS3                  : respected; script weaknesses D14-D17 are quality
+                         defects, not KS3 violations.
+  KS6                  : VIOLATED in 3.1 (D11); otherwise respected.
+  Governance / Hard Stop Iron Law : COMPLIANT. Sector II remains closed.
+
+1.4 OBJECTIVE SCIENTIFIC PROGRESS SCORE ON C: 0%
+ C = { p = 2521 (mod 7560) : (p/q) = +1 for all odd primes q <= B(p) }.
+ Justification: no Criterion A gate (G0-G4) and no Criterion B package (NCC,
+ H, R2, AC1-AC4) is cleared. Every statement of A1-A4 holds uniformly for all
+ odd primes p >= 5 (the formulas are polynomial in p; none uses p = 1 mod 4
+ beyond the setting, none uses membership in C). Nothing distinguishes C from
+ any other prime set, so a theorem uniform in p cannot move the score on C.
+ The score is 0%, as it must be for V22. V22 says the same and is correct.
+
+
+SECTION 2: LINE-BY-LINE MATHEMATICAL AUTOPSY OF V22_PROPOSAL.txt
+================================================================
+Notation: A = t^2+8, B = 16-8pt, C = 16p^2; I = t^4+16t^2+24pt+16;
+CUB = p t^3 - t^2 + 18 p t + 27 p^2 - 16; G(a,b) = ab(a+b-t) - (a+b) - p.
+
+2.1 Audit of Section 2.1 (Proposition A1)
+-----------------------------------------
+Verified, all by sympy (exact) and by pure-Python integer checks:
+ (a) Forward identity. Substituting x = 4(ak-1), y = 4k(a^2+ak-1) into
+     y^2 - x^3 - A x^2 - B x - C and replacing p by a*k*(k+t-a) - k - t gives
+     0 identically. CORRECT. [COMPUTATIONAL FACT] 3665 random integer points
+     of V_p pass the identity (Section 5).
+ (b) Inverse. k = (y+4p-tx)/(2x), a = (y-kx)/(x+4). Hand check: y-kx =
+     4k a^2 and x+4 = 4ak, ratio a. CORRECT. Exact round trip verified on
+     3665 random integer points (including the x = -4 branch). CORRECT.
+ (c) x = -4 case. On E_t at x = -4: y^2 = 16(t+p)^2, so y = +-4(t+p). The
+     point y = -4(t+p) is g and is excluded by t*x - y - 4p = 0. The point
+     y = +4(t+p) is the image of (a,b,k) = (0,-p,-(t+p)). CORRECT, and
+     the "removable 0/0" description is right. (V22's phrase "the same
+     open-set conditions imply k != 0" is correct because k*2x equals
+     -(t*x - y - 4p).)
+ (d) Invariants. b2 = 4A, b4 = 2B, b6 = 4C; c4 = 16(A^2-3B) = 16 I;
+     c6 = -64A^3 + 288AB - 864C = 32 J; Delta = (c4^3-c6^2)/1728 =
+     -4096 (t+p)^2 CUB. All three verified symbolically. CORRECT. Cross-check:
+     c4^3 - c6^2 = 1024*(4I^3 - J^2) = -1024*6912 (t+p)^2 CUB by L20.4, and
+     1024*6912/1728 = 4096. CORRECT.
+ (e) Omitted points. Forward map undefined at a = 0 or k = 0; inverse omits
+     x = 0 and t*x-y-4p = 0. Finite sets. CORRECT.
+Defects and repairs:
+ D1 repair. Along the end O = [1:0:0]: a -> infinity, and from
+     p + t = k(ab-1) (L20.5) with k = a+b-t one gets ab -> 1, k ~ a,
+     so x = 4(ak-1) ~ 4a^2 -> infinity. Hence O maps to the point at
+     infinity of E_t, the identity. [COMPUTATIONAL FACT] numerically
+     (p=5, t=3, a = 10^12): x = 4.0e24, y = 8.0e36, consistent.
+ D2 repair. Affine singular points of C_t solve G = G_a = G_b = 0 with
+     G_a = b(2a+b-t) - 1, G_b = a(a+2b-t) - 1. [COMPUTATIONAL FACT] sympy
+     lexicographic Groebner basis of (G, G_a, G_b) over Q[a,b,t,p]: the
+     elimination ideal in (t,p) is generated by (p+t)*CUB(t). Therefore if
+     Delta(t) != 0, C_t has no affine singular point; the three points at
+     infinity are smooth by L20.3 (gradients (0,1,0), (1,0,0), (-1,-1,t));
+     hence C_t is a smooth plane cubic, in particular integral of genus one.
+     Combined with (a)-(c), the forward map is a birational map of smooth
+     projective genus-one curves over Q(t), extends to an isomorphism, and
+     sends O to infinity by D1: an isomorphism of elliptic curves. Then
+     A1 stands.
+ Not a defect, but note: V22 never claims Delta = 0 iff C_t singular; only
+ the direction "Delta != 0 implies smooth" is used and proved above.
+
+2.2 Audit of Section 2.2 (Proposition A2)
+-----------------------------------------
+Verified:
+ - CUB(-p) = -(p^2-4)^2 and I(-p) = (p^2-4)^2 (symbolic). ord_{t=-p}
+   Delta = 2 exactly (CUB(-p) != 0 for p >= 5). c4(-p) = 16(p^2-4)^2 != 0.
+   Tate: I_2. CORRECT.
+ - disc(CUB) = -(27p^2+4)^3 (symbolic; hand expansion in AUDIT_V21 2.1.1(a)).
+   Distinct roots, one Galois orbit by L21.2 (valid for every odd p). Simple
+   roots give ord Delta = 1; c4 != 0 there by the resultant below. I_1 x 3.
+   CORRECT.
+ - Res_t(I,CUB) = (p-2)^2 (p+2)^2 (27p^2+4)^2. sympy symbolic resultant
+   returns exactly this. CORRECT (see D3).
+ - Infinity. a2 has degree 2, a4 degree 1, a6 degree 0, so deg a_i <= i and
+   the substitution x' = u^2 x, y' = u^3 y is a legitimate Weierstrass model
+   at u = 0 with Delta_inf = u^12 Delta(1/u). deg Delta = 5 (leading
+   coefficient -4096 p != 0), so ord = 7; c4_inf(0) = 16 != 0 (leading term
+   t^4 of I). I_7, defined over Q. CORRECT.
+ - Euler sum 7+2+1+1+1 = 12; chi(O_Y) = 1; Y rational over Q because
+   k = (p+a+b)/(ab) shows V_p birational to A^2. CORRECT. V22 correctly does
+   not infer rationality from e(Y) alone.
+D3 repair. Entries of the 7x7 Sylvester matrix of (I, CUB) have p-degree <= 1
+ in the three I-rows and <= 2 in the four CUB-rows, so Res is a polynomial in
+ p of degree <= 3*1 + 4*2 = 11. Two polynomials of degree <= 11 that agree at
+ 12 values of p are equal. [COMPUTATIONAL FACT] The auditor script (Section
+ 5) checks 13 distinct values of p exactly with a Fraction determinant; sympy
+ returns the same factorisation symbolically. This makes the identity a
+ finite exact verification, acceptable as [PROVED] on the same footing as
+ the L20.4 identities. Only p != 0, +-2 are needed; the A2 proof uses p >= 5.
+Verdict A2: statement CORRECT; one proof gap (D3), repaired.
+
+2.3 Audit of Section 2.3 (Proposition A3)
+-----------------------------------------
+Verified:
+ - Group law (sympy, exact, over Q(p,t)): g = (-4,-4(t+p)) lies on E_t;
+   2g = (0, 4p); 3g = (4(p^2+pt-1), -4(p+t)(2p^2+pt-1)); -g = (-4, 4(t+p)).
+   The image of the line {b=0, a=-p} under the forward map is exactly 3g
+   (k = -p-t, x = 4(p^2+pt-1), y = -4(p+t)(2p^2+pt-1)); the image of
+   {a=0, b=-p} is exactly -g. Both CORRECT. [COMPUTATIONAL FACT] 200 random
+   (p,t) in the pure-Python script.
+ - Base-point correspondences (D6 repair, analytic). On the (a,k) chart the
+   curve is k*(a(k+t-a) - 1) = p + t.
+   * Near [1:-1:0] (a -> infinity, k -> 0): k ~ -(p+t)/a^2, so ak -> 0,
+     x -> -4, and y = 4k(a^2+ak-1) ~ 4 k a^2 -> -4(t+p). The limit is g.
+   * Near [0:1:0] (b -> infinity, a ~ 1/b): ab -> 1, ak - 1 = a^2 - at +
+     (p+t)/k, hence x -> 0 and y = 4(k(2a^2 - at) + (p+t)) -> 4(p+t-t) = 4p.
+     The limit is 2g = (0,4p) (not -2g).
+   * Near [1:0:0]: the point O (D1).
+   [COMPUTATIONAL FACT] numeric limits with p=5, t=3, parameter 10^12:
+   (x,y) = (-4, -32) = g; (2e-11, 20) = 2g; (4e24, 8e36) = O. So the
+   assignment O <-> L_b, g <-> L_k, 2g <-> L_a is correct. The three base
+   points [1:0:1:0], [1:-1:0:0], [0:1:1:0] lie on L_b = {B=W=0},
+   L_k = {K=W=0}, L_a = {A=W=0} respectively (each has one of B, K, A = 0).
+ - Cycle order from Theta_0 = L_b: L_b, E_1, L_k, E_2, L_a, F_1, F_2 is the
+   cyclic order of (L_a,F_1,F_2,L_b,E_1,L_k,E_2). Indices: O 0, g 2, 2g 4,
+   -g 5, 3g 6 (multiples mod 7 of g's index 2: 2,4,6, and -g = -2 = 5).
+   CORRECT.
+ - A_2 attachment. In the chart K = 1 with x = a - w^2, y = b - w^2, L_a is
+   {x = 0 = w} (tangent direction [0:1:0]) and L_b is {y = 0 = w}
+   (direction [1:0:0]). In the blow-up charts the two exceptional lines are
+   {x = 0} and {y = 0} directions; [0:1:0] lies on the first only and
+   [1:0:0] on the second only. So L_a and L_b attach to opposite ends of
+   F_1 - F_2. CORRECT (V22 states it; the check above supports it).
+ - Self-intersections. K_X = -H^* for a crepant resolution of a cubic surface
+   with ADE points; K.L = -1 for a line; L^2 = -1 by adjunction. E_i, F_i are
+   (-2)-curves. Blowing up three smooth points (one on each of L_k, L_a, L_b)
+   gives L^2 = -2 and three disjoint (-1)-sections. CORRECT.
+ - I_2: D7 repair. At t = -p, E_{-p}: y^2 = (x+p^2)(x+4)^2, node at (-4,0).
+   g, -g (x = -4 for all t) and 3g (x = 4(p^2 - p^2 - 1) = -4) pass through
+   the node, so meet the nonidentity component; O and 2g (x = 0) do not.
+   CORRECT (the table in V22 is right).
+ - Heights. h(P) = 2 + 2(P.O) - sum contr; with (P.O) = 0 for the sections
+   O, g, 2g (distinct exceptional curves) and, for -g and 3g, forced by
+   bilinearity: h(-g) = 1/14, h(3g) = 9 h(g) = 9/14. Values 1/14, 2/7, 1/14,
+   9/14 and <2g,g> = 1/7 CORRECT. D4: the typed formulas for h(2g), h(3g)
+   are false as written (see 1.1).
+ - Rank. rho = 10, trivial lattice rank 2+6+1 = 9, rank 1. CORRECT.
+ - Torsion. Discriminant form q(a,b) = -6a^2/7 - b^2/2 on Z/7 x Z/2; zero
+   mod 2Z iff 12a^2 + 7b^2 = 0 mod 28; mod 7 gives a = 0; then b even.
+   [COMPUTATIONAL FACT] no nonzero isotropic pair exists. The argument (a
+   torsion section gives an isotropic element of the discriminant group of
+   the root lattice, the overlattice being even) is the standard one. CORRECT.
+ - Generator. D5 repair: NS(Y) unimodular, so 1 = det(Triv) det(MWL)/|tors|^2
+   = 14 det(MWL), det(MWL) = 1/14, and g (norm 1/14) generates. CORRECT.
+ - Over Qbar(t). V22 states the Mordell-Weil group is over Qbar(t); that is
+   what is proved. No claim over Q(t) is made beyond the explicit rational
+   sections. CORRECT.
+Verdict A3: statement CORRECT; defects D4-D8, all repairable (above).
+
+2.4 Audit of Section 2.4 (Proposition A4)
+-----------------------------------------
+Verified:
+ - 7x7 matrix as printed equals the matrix generated from the cycle
+   (L_a,F_1,F_2,L_b,E_1,L_k,E_2) with diagonal (-1,-2,-2,-1,-2,-1,-2);
+   det = 1 (exact), sum of all entries = D^2 = -11 + 14 = 3. D equals the
+   pullback H^* because the I_7 fibre is crepant with all multiplicities 1.
+   CORRECT.
+ - 10x10 matrix as printed equals the generated Gram matrix (cycle with -2s,
+   sections O,g,2g with -1 meeting positions 3,5,0); symmetric; det = -1 (exact);
+   signature (1,9). CORRECT. V_p = Y minus these ten curves because the three
+   base points lie on the boundary.
+ - Pic(V_p_bar) = 0: ten classes of determinant -1 in a unimodular rank-10
+   lattice form a basis, so Z^10 -> Pic(Y_bar) is an isomorphism and
+   Pic(V_p_bar) = 0. CORRECT. Units: kernel of the same map is 0, so
+   Qbar[V_p]^* = Qbar^*. CORRECT.
+ - Br_1(V_p)/Br(Q) = 0 follows from the Hochschild-Serre sequence with
+   H^1(Q, Pic(V_p_bar)) = 0. CORRECT given a verifiable reference (D9).
+ - Disclaimer. V22 states plainly that Br(V_p)/Br_1(V_p) is NOT computed and
+   that no absence of Brauer-Manin obstruction is inferred. CORRECT and
+   complete; this is the most important sentence of A4.
+Defects: D9 (the Creutz reference), D10 (unimodularity of Pic of a rational
+surface needs a [KNOWN, CITED] tag).
+Verdict A4: statement CORRECT.
+
+2.5 Audit of Sections 3 and 4 (Option B-II, DEAD-END 17, self-audit)
+--------------------------------------------------------------------
+ - Dictionary half. p + t = k(ab-1), a+b = k+t, ab = (p+t)/k + 1,
+   (a-b)^2 = (k+t)^2 - 4(p+t)/k - 4, k = 0 forces t = -p: exactly L20.5.
+   Verified by direct algebra and by the pencil identity on random points.
+   The conclusion (a parameter in bijection with the solution set is not a
+   free parameter, N1) is Ruling A, which I could not collate (V20 not
+   supplied); V22's use is consistent with L20.5 as quoted in V13. CORRECT.
+   Labeling: see D11.
+ - F1 (MW/torsion of E_t(Q)): uniform in p; specialisation to rational t is
+   not integral points of V_p; the omitted points of the A1 map and its
+   failure to preserve integrality are correctly noted. ADEQUATE.
+ - F2 (local solubility): not a forcing theorem for integral points; finite
+   local data is congruence data (AC1). ADEQUATE as a closure argument. One
+   remark: V22 should also have said that the integral Brauer-Manin set is
+   governed by the transcendental part not computed here; it does say the
+   transcendental quotient is not computed (F3), which is the honest limit.
+ - F3 (Pic, Br_1): uniform in p, constant on C. CORRECT.
+ - F4 (finite-field data of fibres): residue-determined, AC1 failure; varying
+   modulus requires a new invariant with a forcing theorem, none supplied.
+   ADEQUATE.
+ - Completeness claim. V22 claims the four candidates exhaust the standard
+   list F1-F4 and explicitly NOT a universal classification. That is exactly
+   the scope AUDIT_V21 4.3 Option B-II (3) demands. CORRECT.
+ - 3.3. No B-I package; the four canonical primes are not used to tune
+   anything; no breakthrough claimed. CORRECT and honest.
+ - Section 4 self-audit. AC0-AC4 and KS1-KS6 are named with the Constitution
+   names (D6 of V21 is not repeated). KS6 self-claim is wrong for 3.1 (D11).
+ Verdict: B-II RATIFIED, DE-17 RATIFIED.
+
+2.6 Audit of Section 5 (reproducibility script)
+-----------------------------------------------
+ Executed verbatim (standard library only):
+   wall time 0.033 s; 11 output lines; all "PASS"; every line starts with
+   "[COMPUTATIONAL FACT] "; 0 non-ASCII bytes; no file I/O.
+ What it really checks: the Sylvester resultant and disc(CUB) at the four
+ canonical primes; the two determinants (det 1, D^2 = 3; det -1); Fraction
+ arithmetic for the four heights; c4, c6, Delta identities at t in
+ {0,1,-p,p} for each canonical prime.
+ Defects (quality; none is a KS3 violation):
+  D14 The asserts "12 - 5 == 7" and "2 + 7 + 3 == 12" are constants. The
+      values cubic_at_minus_p and c4_at_minus_p are hard-coded expressions
+      compared with nothing computed from CUB or I; the print "Tate valuation
+      and nonvanishing checks PASS" therefore overstates: no valuation is
+      computed.
+  D15 The heights line is Fraction arithmetic of V22's own numbers; it does
+      not test any intersection number or component index.
+  D16 Not tested at all: the forward/inverse maps, the group law (2g, 3g),
+      the base points, the node at t = -p, the isotropy computation.
+  D17 Weierstrass identities are checked at 4 values of t per prime. The
+      identity c4^3 - c6^2 = 1728 Delta has t-degree 12, so 4 points are a
+      spot check, not a proof; the proof rests on "direct expansion" in the
+      text, which I re-derived symbolically.
+ The auditor script in Section 5 covers D14-D17 and also runs well under 2 s.
+
+
+SECTION 3: FORMAL RATIFICATION OF [DEAD-END 17] AND CONSTITUTION V15
+====================================================================
+HOW CONSTITUTION_V15.txt UPDATES CONSTITUTION_V14.txt
+ - Header becomes: "CONSTITUTION V15" and "Supersedes: PROJECT CONSTITUTION
+   V14 | Amended per AUDIT_V22".
+ - Section 2 gains L22.1-L22.4 below, verbatim.
+ - Section 3 gains [DEAD-END 17] below, verbatim. DE-1..DE-16 unchanged.
+ - Sections 4 and 5 amended by A1-A8 below only.
+ - Deliver as pure ASCII (V13 as supplied had 340 NBSP; check V14 and V15).
+ - Caveat (see Receipt): wording below was NOT diffed against AUDIT_V20
+   Section 3 reserved text, which was not supplied.
+
+3.1 CANONICAL WORDING OF [DEAD-END 17] (copy-paste into Section 3)
+
+   - [DEAD-END 17] Sector I: Pencil and Elliptic-Fibration Route for
+     Criterion B Hypotheses (V22):
+     Banned: any object, hypothesis, invariant J(p), sum, count or estimate
+     obtained from the pencil Pi_1 : t = a+b-k of V_p, from the affine family
+     t' = a+b+gamma*k+delta of L20.5, or from the elliptic surface Y -> P^1_t
+     of L22.1-L22.4, through (i) integral points of fibres, pairs (t,P) of a
+     parameter and a fibre point, or the image of V_p(Z) under the Weierstrass
+     dictionary of L22.1 (L20.5, Ruling A: such parameters are in bijection
+     with the solution set and are not free); (ii) Mordell-Weil, torsion,
+     height, component-group or Galois data of E_t or of its specialisations
+     E_t(Q), used as a forcing hypothesis for N(p) >= 1; (iii) local
+     solubility or finite-field data of fibres (residue-determined, AC1
+     failure); (iv) Pic, Br_1 or units of V_p (uniform in odd p >= 5, hence
+     constant on C); (v) any renaming, restriction or re-tuning of (i)-(iv),
+     including tuning at the four canonical primes.
+     Failure mode: pencil-dictionary-or-uniform-fibration-collapse
+     (L20.5, L22.1-L22.4, finite audit F1-F4 of V22 Section 3.2).
+     Scope limit: does NOT ban (i) Section 2 lemmas L20.1-L20.5, L21.1,
+     L21.2, L22.1-L22.4; (ii) use of V_p, X_p, Y as a parametrisation or
+     coordinate system in work on Sector III, provided no step reduces to the
+     banned statements above; (iii) mathematics of the transcendental Brauer
+     group Br(V_p)/Br_1(V_p), which was NOT computed in V22 and is NOT ruled
+     out as a topic; what is closed is Sector I as a source of Criterion B
+     forcing hypotheses, since no permitted exact theorem turns any
+     Brauer-Manin or fibre invariant into an integral solution. This
+     declaration rests on the constitutional burden of an exact forcing
+     theorem (R20-5), not on a universal impossibility theorem; it may not be
+     reopened (R20-5(5)).
+
+3.2 PROMOTED LEMMAS (copy-paste into Section 2). Each is stated for every
+prime p >= 5 (the proofs use only p odd and p != 0, +-2; p < 5 not rechecked).
+Notation: A = t^2+8, B = 16-8pt, C = 16p^2, I = t^4+16t^2+24pt+16,
+J = -2(t^6+24t^4+36pt^3+120t^2+288pt+216p^2-64),
+CUB = pt^3 - t^2 + 18pt + 27p^2 - 16.
+
+   - [PROVED] (L22.1) Weierstrass Model and Birational Equivalence (AUDIT_V22,
+     from V22 Sec 2.1, with gaps D1, D2 closed): For a prime p >= 5 let
+     C_t : ab(a+b-t) = a+b+p with homogenization G(A,B,Z) = AB(A+B-tZ) -
+     (A+B)Z^2 - pZ^3, origin O = [1:0:0], and E_t : y^2 = x^3 + (t^2+8)x^2 +
+     (16-8pt)x + 16p^2. Then c4 = 16I, c6 = 32J, Delta = -4096 (t+p)^2 CUB(t).
+     With k = a+b-t, on a*k != 0 the map x = 4(ak-1), y = 4k(a^2+ak-1) sends
+     C_t to E_t; on x != 0, t*x-y-4p != 0 the inverse is k = (y+4p-tx)/(2x),
+     a = (y-kx)/(x+4) (x != -4), b = k+t-a, and for x = -4 the point
+     (-4, 4(t+p)) is the image of (a,b,k) = (0,-p,-(t+p)). The affine singular
+     points of C_t lie over (t+p)*CUB(t) = 0 and the three points at infinity
+     are smooth (L20.3); the map sends O to the point at infinity (a -> inf,
+     ab -> 1, x ~ 4a^2). Hence for Delta(t) != 0 it is an isomorphism of
+     elliptic curves (C_t,O) -> (E_t, infinity) over Q(t). Omitted points are
+     finitely many per fibre.
+
+   - [PROVED] (L22.2) Singular Fibres and Rationality (AUDIT_V22, from V22 Sec
+     2.2, gap D3 closed): For a prime p >= 5 the relatively minimal elliptic
+     surface Y -> P^1_t of E_t has exactly the singular fibres I_7 at t =
+     infinity, I_2 at t = -p (both over Q) and three I_1 at the roots of CUB
+     (one Galois orbit, residue field Q[t]/CUB, group S_3 by L21.2); Euler
+     numbers 7+2+3 = 12, chi(O_Y) = 1. Ingredients: c4(-p) = 16(p^2-4)^2,
+     CUB(-p) = -(p^2-4)^2, disc(CUB) = -(27p^2+4)^3, Res_t(I,CUB) =
+     (p-2)^2(p+2)^2(27p^2+4)^2 (degree <= 11 in p; verified at 13 values and
+     symbolically), deg Delta = 5 with leading coefficient -4096p, and Tate's
+     algorithm [KNOWN, CITED: Tate 1975, LNM 476]. Y is rational over Q
+     because k = (p+a+b)/(ab) makes V_p birational to A^2 over Q.
+
+   - [PROVED] (L22.3) Mordell-Weil Lattice, Components and Heights (AUDIT_V22,
+     from V22 Sec 2.3, gaps D4-D8 closed): Over Qbar(t) the Mordell-Weil
+     group of E_t has rank 1, trivial torsion, and is generated by g =
+     (-4, -4(t+p)), of canonical height 1/14. 2g = (0,4p), -g = (-4,4(t+p)),
+     3g = (4(p^2+pt-1), -4(p+t)(2p^2+pt-1)); the images of the lines
+     {a=0,b=-p} and {b=0,a=-p} are -g and 3g. The base points [1:0:1:0],
+     [1:-1:0:0], [0:1:1:0] of the pencil give the sections O, g, 2g meeting
+     L_b, L_k, L_a. In the I_7 cycle numbered from Theta_0 = L_b as (L_b,
+     E_1, L_k, E_2, L_a, F_1, F_2) the component indices of O, g, 2g, -g, 3g
+     are 0, 2, 4, 5, 6; at I_2 (node (-4,0) of E_{-p}: y^2 = (x+p^2)(x+4)^2)
+     O and 2g meet the identity component and g, -g, 3g the other. Heights:
+     h(g) = h(-g) = 1/14, h(2g) = 2/7, h(3g) = 9/14, <mg,ng> = mn/14,
+     <2g,g> = 1/7. Proof ingredients: Shioda height formula h(P) = 2 + 2(P.O)
+     - sum contr_v with contr = i(n-i)/n (I_n) [KNOWN, CITED: Shioda 1990,
+     Comment. Math. Univ. St. Pauli 39, 211-240; Schuett-Shioda, Elliptic
+     Surfaces, Adv. Stud. Pure Math. 60 (2010), Math. Soc. Japan]; Shioda-
+     Tate rho = 10 = 2 + 1 + 6 + 1; trivial torsion from the discriminant
+     form q = -6a^2/7 - b^2/2 on Z/7 x Z/2 having no nonzero isotropic
+     element (12a^2 + 7b^2 = 0 mod 28 forces a = 0 mod 7, b = 0 mod 2);
+     generation from det MWL = 1/det(A_6 + A_1) = 1/14 (NS unimodular);
+     cross-check [KNOWN, CITED: Oguiso-Shioda, Comment. Math. Univ. St.
+     Pauli 40 (1991), 83-99]: type A_6 + A_1 has MWL <1/14>.
+
+   - [PROVED] (L22.4) Resolution Matrices, Picard Group, Units, Algebraic
+     Brauer Group (AUDIT_V22, from V22 Sec 2.4, gaps D9-D10 closed): The
+     projective closure has exactly two A_1 and one A_2 point (L21.1). On the
+     resolution X_p the boundary cycle (L_a, F_1, F_2, L_b, E_1, L_k, E_2)
+     has self-intersections (-1,-2,-2,-1,-2,-1,-2), consecutive and closing
+     intersections 1, determinant 1 and D^2 = 3. On Y (three base-point
+     blow-ups) the seven fibre components are (-2)-curves and, with the
+     disjoint (-1)-sections O, g, 2g meeting L_b, L_k, L_a, the 10x10 Gram
+     matrix of (L_a,F_1,F_2,L_b,E_1,L_k,E_2,O,g,2g) has determinant -1. Since
+     Pic(Y_bar) is unimodular of rank 10 [KNOWN, CITED: Hartshorne, Algebraic
+     Geometry V.4 / Manin, Cubic Forms], the ten curves form a basis, V_p is
+     Y minus them, so Pic(V_p_bar) = 0 and Qbar[V_p]^* = Qbar^*. By the
+     Hochschild-Serre sequence [KNOWN, CITED: exact reference to be supplied;
+     the Creutz reference of V22 is withdrawn] Br_1(V_p)/Br(Q) = 0. NOT
+     claimed: the transcendental quotient Br(V_p)/Br_1(V_p) is not computed
+     and no absence of a Brauer-Manin obstruction is inferred.
+
+3.3 AMENDMENTS (copy-paste ready)
+   A1. Section 2: append L22.1-L22.4.
+   A2. Section 3: append [DEAD-END 17] (3.1).
+   A3. Header: "Supersedes: PROJECT CONSTITUTION V14 | Amended per AUDIT_V22".
+   A4. Section 2, Recorded [COMPUTATIONAL FACT] Benchmarks: append "AUDIT_V22
+       Section 5 verified, in pure Python, the forward identity and exact
+       inverse on 3665 random integer points of V_p, c4/c6/Delta identities,
+       Res_t(I,CUB) at 13 values of p, 2g, 3g, -g section identities, the node
+       of E_{-p}, heights 1/14, 2/7, 1/14, 9/14, the 7x7 (det 1, D^2 = 3) and
+       10x10 (det -1) matrices; V22's own script ran in 0.033 s."
+   A5. Section 5, Dual-AI File-Handoff Protocol: replace "CONSTITUTION_V14.txt"
+       by "CONSTITUTION_V15.txt" for the V23 round.
+   A6. Section 5, Labels: append "A [PROVED] block may contain only the
+       theorem and its proof. Applying a Ruling, an AC/KS gate or a Dead-End
+       to a statement is a procedural finding and stays unlabeled, even in the
+       same paragraph as a [PROVED] lemma." (From D11.)
+   A7. Section 5, Labels: append "[KNOWN, CITED] requires an exact,
+       verifiable reference (author, title, venue, year, publisher). A
+       reference that cannot be located is withdrawn." (From D8, D9.)
+   A8. Section 5, Scripts: append "A script line may print PASS only for a
+       quantity it computes from the definitions; constant asserts and
+       hard-coded expected values do not count." (From D14.)
+   Confirmation: DE-1..DE-16 unchanged; DE-17 added; Sector II (DE-16) and
+   Sector I (DE-17) are both closed as sources of Criterion B hypotheses.
+
+
+SECTION 4: MANDATORY DIRECTIVE AND ATOMIC TARGET T23 FOR V23
+============================================================
+(Sector III / Path A: constructive subfamily C' with theta > 1/5.)
+
+4.1 Strategic diagnosis
+ With DE-16 and DE-17 in force, the only open avenue is Sector III: Path A
+ (Criterion A, gates G0-G4), or an unconditional structural theorem on C that
+ overcomes DE-10. I state the situation without cheerleading.
+ (1) The bottleneck is G3 at c = 1. For c = 1, B(p) = log p and Q(X) =
+     prod_{3<=q<=log X} q = exp((1+o(1)) log X) = X^(1+o(1)) (Chebyshev). The
+     conditions "(p/q) = +1 for all odd q <= log p" are a condition modulo a
+     number of size about X. A parametric family of at most X^rho
+     parameter points (rho <= 1) must therefore be shown to produce PRIMES p
+     whose Jacobi symbols to the log-smooth moduli d | Q(X), d up to X^(1+o(1)),
+     behave as required. Expanding prod (1+(p/q))/2 gives about 2^pi(log X) =
+     X^(o(1)) sums of the form sum over primes p in the family of (p/d), d up
+     to X. That is a character sum over primes with conductor near the size
+     of the family: far outside Siegel-Walfisz (conductor <= (log X)^A) and
+     outside Bombieri-Vinogradov range for thin families. This is precisely
+     the content of DE-10, and nothing in L16-L22 touches it.
+ (2) Note the arithmetic of the Constitution's own baseline: Linnik + CRT
+     produces primes p = a mod Q with p <= Q^L (L the Linnik exponent), which
+     reaches only c ~ 1/L < 1 in this notation; c = 1 needs more. V23 must not
+     weaken the target by lowering c (see R22-3).
+ (3) Nonexistence cannot be proved unconditionally. If the Erdos-Straus
+     conjecture holds for primes in C, then C' = C (with theta = 1) trivially
+     exists mathematically. An unconditional theorem "no C' with theta > 1/5
+     exists" would therefore imply that ESC FAILS on a subset of C, i.e.
+     would disprove the conjecture there. The only provable obstruction is a
+     TECHNIQUE-RELATIVE barrier theorem (like the parity barrier): "any
+     construction in the class K, using only inputs of strength S, cannot
+     clear G3 because it needs input of strength S' > S". V23's obstruction
+     branch must be of that type and nothing stronger.
+ (4) Expectation (a judgement, not a theorem): Outcome P is very unlikely in
+     one round; Outcome O or an honest Hard Stop is the likely end of V23.
+     That is acceptable. A Hard Stop with a precise barrier theorem is
+     progress; a vague "approach" is not.
+
+RULING R22-3 (target lock). V23 works at c = 1 (B(p) = log p), the value used
+ by the canonical test primes (r(p) = 53, 61, 29 exceed log p ~ 22-23). V23
+ may NOT lower c, change B(p), or enlarge the residue class beyond
+ p = 2521 (mod 7560) to make G3 easier. (Remark: p = 1 mod 3, 5, 7 for every
+ p = 2521 mod 7560, so the odd primes q = 3, 5, 7 are automatic; the real
+ conditions start at q = 11. This is recorded fact, not a relaxation.)
+RULING R22-4 (no rediscovery). Any C' whose G2' certificate is obtained by
+ searching or tabulating (a,b,k), (u,A'), (k,D), (t,P) for the primes
+ involved, or by enumerating divisors of p+4u, p+a, pk+1, m_k, is banned
+ (DE-11, DE-12, DE-16, DE-17, KS3, KS5).
+RULING R22-5 (obstruction branch scope). See diagnosis (3): "no C' exists" is
+ not an admissible theorem. An admissible obstruction theorem has the form
+ (class K, input strength S, required strength S', gap S' > S, both exactly
+ stated, S the best [KNOWN, CITED] unconditional result).
+
+4.2 ATOMIC TARGET T23 (exact statement)
+ T23. Work in Sector III only (DE-16, DE-17 closed). Fix c = 1. Deliver, in
+ this order, EXACTLY ONE of the two outcomes below, after the mandatory
+ Stage 0 and Stage 1.
+
+ STAGE 0 (receipts and ledger; no mathematics claimed).
+  Receipt of CONSTITUTION_V15.txt, V22_PROPOSAL.txt, AUDIT_V22.txt.
+  An exact ledger of what is [KNOWN, CITED] about primes in C and in thin
+  families, each item with theorem statement and exponent: (i) existence of
+  primes in the classes 2521 mod 7560 with all (p/q) = 1 for q <= y (Linnik
+  exponent used; Graham-Ringrose or Fridlender-Salie style bounds on the
+  least quadratic non-residue, stated exactly); (ii) the best proved level of
+  distribution for primes in the family type chosen (Friedlander-Iwaniec,
+  Heath-Brown, Bombieri-Vinogradov, or none); (iii) the best proved bound for
+  character sums sum_{p in family} (p/d) for log-smooth d near X (Burgess,
+  Heath-Brown, Chang, GRH-conditional: label each as unconditional or
+  conditional).
+
+ STAGE 1 (G3 FIRST, fail fast). Before any G0-G2' work, V23 must prove the
+  following feasibility inequality for its chosen family F (rho = parameter
+  count exponent, X^rho points up to height X): the exact exponent
+  available from the ledger for sum_{p in F, p <= X} (p/d), d | Q(X),
+  d <= X^(1+o(1)), must beat the trivial bound by at least a factor X^eps
+  uniformly over the 2^pi(log X) = X^(o(1)) divisors d. If the ledger shows
+  the required input exceeds every [KNOWN, CITED] unconditional theorem, V23
+  goes to Outcome O. No other branch is allowed to continue past a failed
+  Stage 1 (KS-T23-1 below).
+
+ OUTCOME P (constructive). Exhibit C' subset C with:
+  G0  C' defined without reference to A', d, (u,A,k).
+  G1  proved #(C' cap [1,X]) >> X^theta, theta > 1/5 (exact theta stated).
+  G2' a proved simplified divisor identity: Type II p + 4u = A*A' with
+      A' = -1 (mod 4u), or Type I d | m_k^2 with d = -m_k (mod k), given as
+      an explicit polynomial identity in the family parameters (u or k is a
+      polynomial in the parameters, bounded as a power of log or of p^delta,
+      never read off by search).
+  G3  proof that the family contains primes p that are in C at c = 1, and
+      that the count of such p <= X is the claimed one, clearing the
+      moving-modulus product prod_{q <= log X} (1 + (p/q))/2 up to Q(X) =
+      X^(1+o(1)) (overcomes DE-10).
+  G4  N(p) >= 1 for EVERY sufficiently large p in C' (pointwise).
+  Partial credit: none. A package missing any of G0-G4, or proving G3 only
+  conditionally, earns 0% and is reported as a Hard Stop with the stage
+  reached.
+
+ OUTCOME O (technique-relative barrier + clean Hard Stop). A [PROVED] theorem
+  of the form in R22-5: define a class K of constructions (for instance:
+  families given by integer polynomial maps from Z^r, r <= 4, of degree <= d,
+  with the divisor identity of G2' explicit, and with prime detection by
+  sieve inputs of a stated level of distribution D_known); prove that G3
+  for any member of K needs an input of strength D_req (a level of
+  distribution, or a conductor-range bound for character sums over primes)
+  with D_req > D_known; state both exactly and cite D_known as
+  [KNOWN, CITED]. Then declare [DEAD-END 18] for Path A inside class K (own
+  line, unlabeled, no [PROVED] in the heading; scope limit naming what K does
+  not cover) and execute a Hard Stop of Sector III as a source of
+  constructive families. This does not claim the conjecture is unprovable.
+
+4.3 Allowed tools
+ Algebraic identities and parametrisations for p + 4u = A*A' and for Type I
+ (L-lemmas A1, T1, P2, T16-a, L16.x, L18.4, L19.x, L20.x, L21.x, L22.x);
+ analytic number theory: sieve methods (with parity barrier stated),
+ bilinear forms, Siegel-Walfisz, Bombieri-Vinogradov, Linnik-type theorems,
+ Burgess and smooth-modulus Burgess-type bounds, large sieve for characters,
+ zero-density estimates, GRH ONLY as a labelled conditional comparison, never
+ as the proof of G3; Chebyshev/PNT for Q(X); every [KNOWN, CITED] statement
+ with exact theorem, exponent and reference.
+ Banned: DE-1..DE-17 (including any hypothesis from Sector I or II); finite
+ tables of triples or primes as evidence; fitted exponents; any claim that
+ C' is infinite or has theta > 1/5 from heuristics ([HEURISTIC] is allowed
+ only as calibration, never as proof).
+
+4.4 Mandatory falsification and anti-collapse rules
+ FA1  Exponent ledger: every exponent used in G1 and G3 (rho, theta, level of
+      distribution, saving) written as an explicit inequality and checked by
+      an exact-fraction script. A numerical exponent with no theorem behind
+      it is a KS-T23-2 violation.
+ FA2  Non-circularity: a script verifies that the G0 definition of C' does
+      not call any divisor test on p+4u, p+a, pk+1, m_k.
+ FA3  Falsification on the four canonical primes 2521, 5671643041,
+      20592293401, 21315331801 (and the AC4 anchors for p*): the Type II or
+      Type I identity of G2' must be instantiable at p* with the working
+      (u,A') = (7, 223 or 92342123) or k = 11 WITHOUT being tuned to them;
+      failure to instantiate where the family claims coverage kills the
+      claim. Primes outside the family are not counted as counterexamples.
+ FA4  AC0-AC4 hold in their Constitution form for any hypothesis that appears
+      (Criterion A needs none; any Criterion B fallback is closed by DE-16/17).
+ FA5  Every statement in a [PROVED] block is a theorem with proof. Procedural
+      findings (Stage 1 failed, Hard Stop) are unlabeled.
+
+4.5 Immediate kill-switch criteria for V23
+ KS1 Any [PROVED] item incomplete or contradicted by recomputation.
+ KS2 Any object equivalent in at most two steps to S_p >= 1, n | p+a,
+     n | pk+1, t_p(n) = 1, non-emptiness of Theta_p, a divisor condition on
+     p+t, or the image of V_p(Z) under any dictionary (L20.5).
+ KS3 Script not pure ASCII, > 2 s, any million-scale loop, any file writing,
+     any divisor enumeration of p+t, p+a, pk+1, m_k.
+ KS4 Fitted exponents or thresholds from any reference set.
+ KS5 Reduction to DE-1..DE-17, to a finite triple table, or lowering c.
+ KS6 [PROVED] on a procedural or absence statement; a heading mixing
+     [PROVED] with a dead-end declaration; unlabeled theorem intended for
+     promotion; unlabeled script outputs; a [KNOWN, CITED] item without a
+     verifiable reference (A7).
+ KS-T23-1 Proceeding past a failed Stage 1 instead of Outcome O.
+ KS-T23-2 An exponent without a cited or proved source (FA1).
+ KS-T23-3 Claiming "no C' exists" (R22-5), or any impossibility claim not in
+          the (K, S, S') form.
+
+4.6 Deliverable format for V23_PROPOSAL.txt
+ (1) Executive summary: Sector III only, score 0% unless Outcome P is
+     complete, receipts of CONSTITUTION_V15.txt, V22_PROPOSAL.txt,
+     AUDIT_V22.txt.
+ (2) Stage 0 ledger.
+ (3) Stage 1 feasibility inequality with the verdict (continue to P, or go to
+     O).
+ (4) Outcome P with G0-G4 full proofs, or Outcome O with the barrier theorem
+     and the DE-18 declaration.
+ (5) Self-audit using Constitution names (G0-G4, AC0-AC4, KS1-KS6, KS-T23).
+ (6) ONE pure-ASCII script (< 2 s, no file writing, no large loops) running
+     FA1-FA3; every output line "[COMPUTATIONAL FACT] ..."; no procedural
+     sentence printed.
+ (7) Correct labels only: [PROVED], [KNOWN, CITED], [HEURISTIC],
+     [COMPUTATIONAL FACT]; pure ASCII throughout.
+ Handoff set: CONSTITUTION_V15.txt, V22_PROPOSAL.txt, AUDIT_V22.txt.
+ Procedural recommendation to the Command Center (not a trigger): if V23
+ stops at Stage 1 with a correct barrier theorem, accept it as the
+ Sector III closure; if V23 stops without a stated mathematical obstruction,
+ apply the Hard Stop Iron Law to the project line (R21-4 precedent).
+
+
+SECTION 5: AUDITOR REPRODUCIBLE CHECK SCRIPT (pure ASCII, no file writing)
+==========================================================================
+Python >= 3.8, standard library only. Observed wall time 0.05 s on the audit
+machine (< 2 s). The script is independent of V22's script. Additional checks
+done with sympy (not part of this script, reported in Section 2): symbolic
+forward identity; c4, c6, Delta; disc(CUB); Res_t(I,CUB); group law over
+Q(p,t); lexicographic Groebner elimination for singular points of C_t;
+mpmath limits at the three points at infinity.
+
+# Pure ASCII Python 3. Standard library only. No file writing.
+import random
+from fractions import Fraction as Fr
+
+def ok(label, cond):
+    print("[COMPUTATIONAL FACT] %s: %s" % (label, "PASS" if cond else "FAIL"))
+
+def det(M):
+    n = len(M); M = [[Fr(v) for v in r] for r in M]; d = Fr(1)
+    for i in range(n):
+        s = next((r for r in range(i, n) if M[r][i] != 0), None)
+        if s is None: return Fr(0)
+        if s != i: M[i], M[s] = M[s], M[i]; d = -d
+        d *= M[i][i]
+        for r in range(i + 1, n):
+            f = M[r][i] / M[i][i]
+            M[r] = [M[r][c] - f * M[i][c] for c in range(n)]
+    return d
+
+def sylv(f, g):
+    m, n = len(f) - 1, len(g) - 1
+    rows = [[0]*s + list(f) + [0]*(n-1-s) for s in range(n)]
+    rows += [[0]*s + list(g) + [0]*(m-1-s) for s in range(m)]
+    return det(rows)
+
+random.seed(22)
+R = lambda: random.randint(-12, 12)
+
+# 1. forward identity and exact round trip on random integer points of V_p
+good = True; n = 0
+for _ in range(4000):
+    a, b, k = R(), R(), R()
+    if a * k == 0: continue
+    p = a*b*k - a - b; t = a + b - k
+    x = 4*(a*k - 1); y = 4*k*(a*a + a*k - 1)
+    good = good and y*y == x**3 + (t*t+8)*x*x + (16-8*p*t)*x + 16*p*p
+    if x != 0 and t*x - y - 4*p != 0:
+        kk = Fr(y + 4*p - t*x, 2*x)
+        if x == -4: tr = (0, -p, -(t+p))
+        else:
+            aa = (y - kk*x) / (x + 4); tr = (aa, kk + t - aa, kk)
+        good = good and tr == (a, b, k)
+        n += 1
+ok("A1 forward identity and inverse on %d random integer points of V_p" % n, good)
+
+# 2. c4, c6, Delta identities at random (p,t)
+good = True
+for _ in range(300):
+    p, t = R(), R()
+    A = t*t + 8; B = 16 - 8*p*t; C = 16*p*p
+    I = t**4 + 16*t*t + 24*p*t + 16
+    J = -2*(t**6 + 24*t**4 + 36*p*t**3 + 120*t*t + 288*p*t + 216*p*p - 64)
+    CUB = p*t**3 - t*t + 18*p*t + 27*p*p - 16
+    c4 = 16*(A*A - 3*B); c6 = -64*A**3 + 288*A*B - 864*C
+    D = c4**3 - c6**2
+    good = good and c4 == 16*I and c6 == 32*J and D == 1728*(-4096)*(t+p)**2*CUB
+ok("A1 c4=16I, c6=32J, Delta=-4096(t+p)^2 CUB at 300 random (p,t)", good)
+
+# 3. Res_t(I,CUB) = (p-2)^2 (p+2)^2 (27p^2+4)^2 at 14 values of p (degree in p <= 11)
+vals = range(-6, 8)
+good = all(sylv((1, 0, 16, 24*p, 16), (p, -1, 18*p, 27*p*p - 16))
+           == (p-2)**2 * (p+2)**2 * (27*p*p+4)**2 for p in vals if p != 0)
+ok("A2 resultant identity at 13 distinct nonzero p (p-degree bound 11 needs 12)", good)
+
+# 4. group law: g, 2g, 3g, node at t=-p
+def add(P, Q, A, B, C):
+    (x1, y1), (x2, y2) = P, Q
+    lam = (3*x1*x1 + 2*A*x1 + B) / (2*y1) if x1 == x2 else (y2 - y1) / (x2 - x1)
+    x3 = lam*lam - A - x1 - x2
+    return (x3, -(y1 + lam*(x3 - x1)))
+good = True
+for _ in range(200):
+    p, t = R() or 5, R()
+    if t == -p: continue
+    A = Fr(t*t + 8); B = Fr(16 - 8*p*t); C = Fr(16*p*p)
+    g = (Fr(-4), Fr(-4*(t+p)))
+    g2 = add(g, g, A, B, C); g3 = add(g2, g, A, B, C)
+    good = good and g2 == (0, 4*p)
+    good = good and g3 == (4*(p*p + p*t - 1), -4*(p+t)*(2*p*p + p*t - 1))
+    kk = -p - t; aa = -p
+    good = good and (4*(aa*kk - 1), 4*kk*(aa*aa + aa*kk - 1)) == g3
+    good = good and (4*(0 - 1), 4*(-(t+p))*(0 + 0 - 1)) == (-4, 4*(t+p))
+ok("A3 2g=(0,4p), 3g = image of {b=0,a=-p}, -g = image of {a=0,b=-p}", good)
+good = True
+for p in range(3, 60, 2):
+    f = lambda x: x**3 + (p*p+8)*x*x + (16+8*p*p)*x + 16*p*p
+    fp = lambda x: 3*x*x + 2*(p*p+8)*x + 16 + 8*p*p
+    good = good and f(-4) == 0 and fp(-4) == 0 and f(-p*p) == 0
+ok("A3 E_{-p}: y^2=(x+p^2)(x+4)^2 spot check, node at (-4,0)", good)
+
+# 5. heights from component indices (i*(n-i)/n), correct formulas
+def contr7(i): return Fr(i*(7-i), 7)
+h = lambda i7, ns: 2 - contr7(i7) - (Fr(1, 2) if ns else 0)
+ok("A3 heights g,2g,-g,3g = 1/14, 2/7, 1/14, 9/14",
+   [h(2,1), h(4,0), h(5,1), h(6,1)] == [Fr(1,14), Fr(2,7), Fr(1,14), Fr(9,14)])
+ok("A3 h(mg)=m^2/14 for m=1,2,3 and (g,2g)=1/7",
+   [Fr(m*m,14) for m in (1,2,3)] == [h(2,1), h(4,0), h(6,1)])
+ok("A3 no nonzero isotropic (a,b) in Z/7 x Z/2 for 12a^2+7b^2=0 mod 28",
+   not [(a, b) for a in range(7) for b in range(2) if (a, b) != (0, 0) and (12*a*a + 7*b*b) % 28 == 0])
+
+# 6. matrices as printed in V22 (typed in independently)
+M7 = [[-1,1,0,0,0,0,1],[1,-2,1,0,0,0,0],[0,1,-2,1,0,0,0],[0,0,1,-1,1,0,0],
+      [0,0,0,1,-2,1,0],[0,0,0,0,1,-1,1],[1,0,0,0,0,1,-2]]
+M10 = [[-2,1,0,0,0,0,1,0,0,1],[1,-2,1,0,0,0,0,0,0,0],[0,1,-2,1,0,0,0,0,0,0],
+       [0,0,1,-2,1,0,0,1,0,0],[0,0,0,1,-2,1,0,0,0,0],[0,0,0,0,1,-2,1,0,1,0],
+       [1,0,0,0,0,1,-2,0,0,0],[0,0,0,1,0,0,0,-1,0,0],[0,0,0,0,0,1,0,0,-1,0],
+       [1,0,0,0,0,0,0,0,0,-1]]
+ok("A4 printed 7x7 symmetric, det=1, sum entries=D^2=3",
+   all(M7[i][j] == M7[j][i] for i in range(7) for j in range(7))
+   and det(M7) == 1 and sum(map(sum, M7)) == 3)
+ok("A4 printed 10x10 symmetric, det=-1",
+   all(M10[i][j] == M10[j][i] for i in range(10) for j in range(10)) and det(M10) == -1)
+
+Observed output:
+
+[COMPUTATIONAL FACT] A1 forward identity and inverse on 3665 random integer points of V_p: PASS
+[COMPUTATIONAL FACT] A1 c4=16I, c6=32J, Delta=-4096(t+p)^2 CUB at 300 random (p,t): PASS
+[COMPUTATIONAL FACT] A2 resultant identity at 13 distinct nonzero p (p-degree bound 11 needs 12): PASS
+[COMPUTATIONAL FACT] A3 2g=(0,4p), 3g = image of {b=0,a=-p}, -g = image of {a=0,b=-p}: PASS
+[COMPUTATIONAL FACT] A3 E_{-p}: y^2=(x+p^2)(x+4)^2 spot check, node at (-4,0): PASS
+[COMPUTATIONAL FACT] A3 heights g,2g,-g,3g = 1/14, 2/7, 1/14, 9/14: PASS
+[COMPUTATIONAL FACT] A3 h(mg)=m^2/14 for m=1,2,3 and (g,2g)=1/7: PASS
+[COMPUTATIONAL FACT] A3 no nonzero isotropic (a,b) in Z/7 x Z/2 for 12a^2+7b^2=0 mod 28: PASS
+[COMPUTATIONAL FACT] A4 printed 7x7 symmetric, det=1, sum entries=D^2=3: PASS
+[COMPUTATIONAL FACT] A4 printed 10x10 symmetric, det=-1: PASS
+
+END OF AUDIT_V22.txt

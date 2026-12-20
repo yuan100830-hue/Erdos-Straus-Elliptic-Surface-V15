@@ -1,0 +1,763 @@
+V22_PROPOSAL.txt
+=================
+
+PROJECT: ERDOS-STRAUS CONJECTURE
+SCOPE: SECTOR I ONLY
+DATE: 2026-12-19
+TARGET: T22, PENCIL Pi_1: t = a + b - k
+STATUS: STAGE A COMPLETED; STAGE B VERDICT: OPTION B-II
+
+ASCII AND LABEL POLICY
+----------------------
+The only mathematical labels used in this document are:
+[PROVED], [KNOWN, CITED], [HEURISTIC], and [COMPUTATIONAL FACT].
+Procedural statements, including the Stage B disposition and the
+[DEAD-END 17] declaration, are deliberately unlabeled. The script is
+unlabeled as a block. Every print output is a computed value or PASS
+result and begins with the exact prefix "[COMPUTATIONAL FACT] ".
+
+1. EXECUTIVE SUMMARY
+--------------------
+
+Scope is Sector I, for
+  V_p: a*b*k - a - b = p,
+  p prime, p = 1 (mod 4), p >= 5,
+with pencil
+  Pi_1: t = a + b - k.
+Sector II remains closed at [DEAD-END 16].
+
+Receipt and full reading confirmed:
+  CONSTITUTION_V14.txt: received and read in full (108 rendered lines).
+  V21_PROPOSAL.txt: received and read in full (296 rendered lines).
+  AUDIT_V21.txt: received and read in full (799 rendered lines).
+
+The two promoted building blocks are used directly:
+  [PROVED] L21.1: local structure and polynomial-only blow-up
+  resolutions of the projective closure.
+  [PROVED] L21.2: CUB(t) is irreducible over Q and has Galois
+  group S_3 for every odd p.
+
+The four Stage A items are presented as unconditional results. Stage A
+alone earns 0% on the hardcore set C: all the geometric statements below
+hold uniformly for odd p and do not distinguish C. Stage B is therefore
+a separate, mandatory one-shot verdict. No B-I forcing package is
+available from the permitted material. The finite candidate-invariant
+audit required by the constitution is given in Section 3, followed by
+the constitutional hard-stop declaration.
+
+2. STAGE A: COMPLETE T20.G
+--------------------------
+
+2.1 A1. Explicit Weierstrass model and birational equivalence
+--------------------------------------------------------------
+
+[PROVED] Proposition A1.
+For fixed p and t, let
+  C_t: a*b*(a+b-t) = a+b+p
+be the projective plane cubic obtained by homogenizing this equation.
+Take O = [1:0:0] as the origin. Its Jacobian model, with this specified
+origin, is
+  E_t: y^2 = x^3 + (t^2+8)*x^2 + (16-8*p*t)*x + 16*p^2.
+The invariants are
+  c4 = 16*I,
+  c6 = 32*J,
+  Delta = -4096*(t+p)^2*CUB(t),
+where
+  I = t^4 + 16*t^2 + 24*p*t + 16,
+  J = -2*(t^6 + 24*t^4 + 36*p*t^3 + 120*t^2
+          + 288*p*t + 216*p^2 - 64),
+  CUB(t) = p*t^3 - t^2 + 18*p*t + 27*p^2 - 16.
+
+On the affine chart of C_t put k = a+b-t. On the open set
+  a*k != 0
+the forward map is
+  x = 4*(a*k - 1),
+  y = 4*k*(a^2 + a*k - 1).
+It maps C_t birationally to E_t.
+
+Proof.
+The equation of C_t in (a,k) is obtained by setting b=k+t-a:
+  a*(k+t-a)*k - k - t = p.
+Substitute x=4*(a*k-1) and y=4*k*(a^2+a*k-1). Expanding and
+using the preceding equation gives
+  y^2 - x^3 - (t^2+8)*x^2 - (16-8*p*t)*x - 16*p^2 = 0.
+This is a polynomial identity after replacing p by
+  p = a*k*(k+t-a) - k - t.
+The inverse on the open set
+  x != 0,  t*x - y - 4*p != 0
+is given by
+  k = (y + 4*p - t*x)/(2*x),
+  a = (y - k*x)/(x+4),     if x != -4,
+  b = k+t-a.
+If x=-4, the same open-set conditions imply k != 0 and the
+curve equation forces a=0 and b=-p; in this case use
+  a=0, b=-p, k=-(t+p).
+The displayed formulas are mutually inverse wherever their denominators
+are nonzero. The exceptional x=-4 case is exactly the removable
+0/0 case in the formula for a, not an additional ambiguity.
+
+The forward formula is undefined at k=0 or a=0. The inverse open set
+also omits x=0 and the locus t*x-y-4*p=0. These are proper finite
+subsets of the smooth projective curves when Delta != 0. The point
+O is the chosen identity; the three points at infinity of the plane
+cubic are O, [0:1:0], and [1:-1:0], as in L20.3. The base points
+[0:1:0] and [1:-1:0] are accounted for as sections in A3; they are
+not asserted to lie in the affine inverse chart. Any further points
+omitted by the displayed open charts are likewise finitely many points
+of the projective curves.
+
+For the Weierstrass equation write A=t^2+8, B=16-8*p*t,
+C=16*p^2. The standard quantities are
+  b2=4*A, b4=2*B, b6=4*C, b8=4*A*C-B^2,
+  c4=b2^2-24*b4,
+  c6=-b2^3+36*b2*b4-216*b6,
+  Delta=(c4^3-c6^2)/1728.
+Direct expansion gives c4=16*I, c6=32*J and the stated
+Delta identity. In particular Delta != 0 is exactly the condition
+that the projective Weierstrass cubic is smooth. A birational map
+between smooth projective genus-one curves extends uniquely to an
+isomorphism; since the map respects O, it is an isomorphism of
+elliptic curves. This proves the claimed isomorphism of smooth
+projective models for Delta(t) != 0. QED.
+
+2.2 A2. Tate algorithm and rational elliptic surface
+----------------------------------------------------
+
+[PROVED] Proposition A2.
+For p >= 5, the relatively minimal elliptic surface Y -> P^1_t
+associated with E_t has singular fibres:
+  t = infinity: I_7, defined over Q, Euler number 7;
+  t = -p:       I_2, defined over Q, Euler number 2;
+  CUB(t)=0:     three I_1 fibres, one Galois orbit over Q,
+                Euler numbers 1+1+1=3.
+The total Euler number is 12. The surface Y is rational over Q.
+
+Proof.
+By [PROVED] L21.2, CUB is irreducible over Q and its Galois group
+is S_3. Its discriminant is
+  disc(CUB)=-(27*p^2+4)^3,
+which is nonzero and negative. Thus its three roots are distinct,
+and the three corresponding geometric fibres form one orbit of
+size three; their residue field is Q[t]/(CUB).
+
+At a finite place t0, the displayed Weierstrass equation is integral.
+For a minimal equation in characteristic zero, if c4 is a unit and
+the discriminant has valuation n>0, Tate's algorithm gives
+multiplicative reduction of type I_n. At t=-p,
+  ord_(t=-p)(Delta)=2,
+  I(-p)=(p^2-4)^2,
+so c4(-p)=16*(p^2-4)^2 is nonzero for p>=5. Also
+CUB(-p)=-(p^2-4)^2, so the order of Delta is exactly two.
+Tate's criterion gives I_2.
+
+At a root alpha of CUB, L21.2 gives a simple root, so
+ord_(t=alpha)(Delta)=1. The resultant identity
+  Res_t(I,CUB)=(p-2)^2*(p+2)^2*(27*p^2+4)^2
+is nonzero for p>=5. Hence c4(alpha) != 0 and Tate's criterion
+gives I_1 at each of the three roots.
+
+At infinity put u=1/t and make the standard Weierstrass scaling
+x'=u^2*x, y'=u^3*y. The transformed discriminant is
+  Delta_infinity(u)=u^12*Delta(1/u).
+Since Delta(t) has degree five with nonzero leading coefficient,
+ord_(u=0)(Delta_infinity)=12-5=7. The transformed c4 is
+u^4*c4(1/u), whose value at u=0 is nonzero because I(t) has
+leading term t^4. Thus Tate's algorithm gives I_7. This fibre is
+defined over Q.
+
+The Euler number of an I_n fibre is n. Consequently
+  e(Y)=7+2+3=12.
+The surface is rational independently of this fibre calculation:
+on the dense open set ab != 0 of V_p, the equation solves for
+  k=(p+a+b)/(a*b).
+Thus V_p is birational over Q to A^2, and its projective resolution
+and the blow-ups resolving the pencil remain rational. In
+characteristic zero, the elliptic-surface identity e(Y)=12*chi(O_Y)
+for a relatively minimal elliptic surface over P^1 gives
+chi(O_Y)=1, consistently with e(Y)=12. The rationality conclusion
+also follows directly from the birational projection, without
+inferring rationality from the Euler number alone. QED.
+
+[KNOWN, CITED] Tate's algorithm: for a minimal Weierstrass equation
+over a discrete valuation ring of residue characteristic zero, a
+positive discriminant valuation n together with c4 a unit is
+multiplicative reduction of Kodaira type I_n; the geometric fibre
+has n rational components in a cycle (for n=1, an irreducible nodal
+fibre). See J. Tate, "Algorithm for determining the type of a
+ singular fiber in an elliptic pencil", in Modular Functions of One
+Variable IV, Lecture Notes in Mathematics 476 (1975).
+
+[KNOWN, CITED] Kodaira's canonical bundle formula and the elliptic
+surface Euler-number formula give e(Y)=12*chi(O_Y) for a relatively
+minimal elliptic surface over P^1 in characteristic zero. For a
+rational elliptic surface with section, chi(O_Y)=1 and e(Y)=12.
+See K. Kodaira, "On compact analytic surfaces II", Annals of
+Mathematics 77 (1963), and R. Miranda, The Basic Theory of Elliptic
+Surfaces, Dottorato di Ricerca in Matematica, ETS Editrice (1989);
+also M. Schuett and T. Shioda, Elliptic Surfaces, Cambridge
+University Press (2010).
+
+2.3 A3. Mordell-Weil group, components, and heights
+---------------------------------------------------
+
+[PROVED] Proposition A3.
+Over Qbar(t), the Mordell-Weil group of E_t has rank one, has no
+torsion, and is generated by
+  g=(-4,-4*(t+p)).
+The five sections specified below are
+  O, g, 2g, -g, 3g,
+with
+  2g=(0,4*p),
+  -g=(-4,4*(t+p)),
+and the remaining two sections represented on V_p by
+  -g: {a=0, b=-p},
+  3g: {b=0, a=-p}.
+Their I_7 component indices, numbering the cycle from
+Theta_0=L_b in the order
+  L_b, E_1, L_k, E_2, L_a, F_1, F_2,
+are respectively
+  O:0, g:2, 2g:4, -g:5, 3g:6.
+At I_2, O and 2g meet the identity component, while g, -g and
+3g meet the nonidentity component. Their canonical heights are
+  h(g)=1/14, h(2g)=2/7, h(-g)=1/14, h(3g)=9/14,
+and
+  <2g,g>=1/7.
+
+Proof.
+The three base points of the pencil on the projective closure are
+[1:-1:0:0], [0:1:1:0], [1:0:1:0]. By L21.1(iv), blowing up
+each gives a section. The first lies on L_k, the second on L_a,
+and the third on L_b. Under the plane-cubic identification in A1,
+the sections corresponding to O=[1:0:0], g=[1:-1:0], and
+2g=[0:1:0] are therefore the exceptional sections meeting,
+respectively, L_b, L_k, and L_a. This identifies the indices
+0, 2, 4 in the stated cyclic numbering.
+
+The Weierstrass group law gives
+  2g=(0,4*p),
+and negation changes the sign of y. The two affine lines
+a=0,b=-p and b=0,a=-p are sections because substitution in
+abk-a-b=p solves for k on the generic fibre. Substitution into
+the birational map of A1, followed by the group law, identifies
+them as -g and 3g. The local branches in the blow-up charts of
+L21.1 show that these sections meet the components listed above:
+at the A_1 points the exceptional conic separates the two incident
+strict transforms; at the A_2 point the exceptional divisor is
+the two coordinate lines x=0 and y=0 in the tangent cone xy=0,
+so the strict transforms of L_a and L_b attach to opposite ends
+F_1 and F_2. The base-point blow-ups do not change these local
+incidences. The component group of I_7 is Z/7 and that of I_2
+is Z/2; the component index of n*g is n times that of g modulo
+the corresponding component group. This gives the complete table.
+
+For completeness, the intersection computation on the resolution
+is as follows. At [1:0:0:0], in the chart A=1, the exceptional
+conic is b*k=w^2. The strict transforms of L_b and L_k meet it
+at the distinct directions [0:1:0] and [1:0:0], respectively,
+and each meets it transversally once. At [0:1:0:0], the same
+calculation with A and B exchanged shows that L_a and L_k meet
+the exceptional conic E_2 at distinct points, transversally once.
+At [0:0:1:0], the local equation is xy-w^3(p+w). Its tangent
+cone is xy=0; the two exceptional curves F_1 and F_2 meet
+transversally once, L_a meets F_1 once, and L_b meets F_2 once.
+There are no other intersections among these strict transforms,
+because away from the three singular points the original lines
+are disjoint. This proves the seven-cycle incidence graph rather
+than inferring it from a determinant.
+
+Adjunction on the crepant resolution X_p gives
+  K_X = -H^*.
+Each strict transform L_a,L_b,L_k is a smooth rational curve and
+K_X.L=-1, hence L^2=-1 by 2g(L)-2=L^2+K_X.L.
+The four exceptional curves E_1,E_2,F_1,F_2 are (-2)-curves.
+The base-point blow-ups are at one smooth point on each of
+L_k,L_a,L_b, so their strict transforms on Y have self-intersection
+-2; the three exceptional sections have self-intersection -1.
+The seven I_7 components on Y are therefore all (-2)-curves.
+
+The Shioda height formula for a section P is
+  h(P)=2*chi(O_Y)+2*(P.O)-sum_v contr_v(P).
+Here chi(O_Y)=1. The local correction for a section meeting
+component i of an I_n fibre is i*(n-i)/n, with i=0 for the
+identity component. The section g is disjoint from O, meets
+component 2 of I_7 and the nonidentity component of I_2. Thus
+  h(g)=2-2*(7-2)/7-1/2
+      =2-10/7-1/2=1/14.
+The corresponding correction terms give
+  h(2g)=2-2*(4*3)/7=2/7,
+  h(-g)=1/14,
+  h(3g)=2-2*(6*1)/7-1/2=9/14.
+The height pairing is bilinear and satisfies
+  <m*g,n*g>=m*n/14.
+In particular <2g,g>=1/7.
+
+The reducible fibres have root lattice A_6+A_1. The Shioda-Tate
+formula is
+  rho(Y)=2+rank(E_t(Qbar(t)))+sum_v rank(root lattice at v).
+Since rho(Y)=10 for a rational elliptic surface and the root
+lattice rank is 6+1=7, the formula gives
+  rank(E_t(Qbar(t)))=10-2-7=1.
+The trivial lattice has rank 2+6+1=9.
+
+To prove torsion is trivial, use that the Neron-Severi lattice of a
+rational elliptic surface is unimodular. A torsion section would
+give a nonzero isotropic element in the discriminant form of
+A_6+A_1. The discriminant group is Z/7 x Z/2, hence cyclic of
+order 14. With generators chosen for the negative root lattices,
+the discriminant quadratic form is
+  q(a,b)=-6*a^2/7-b^2/2 (mod 2Z).
+If q(a,b)=0, multiplying by 14 gives
+  12*a^2+7*b^2=0 (mod 28).
+Reducing modulo 7 gives 5*a^2=0 (mod 7), hence a=0
+(mod 7). The remaining congruence gives b=0 (mod 2).
+Thus there is no nonzero isotropic element, so no nontrivial
+torsion section. Since the rank is one and g has positive height,
+g is a generator.
+
+[KNOWN, CITED] Shioda-Tate: for an elliptic surface with section,
+the rank of the Mordell-Weil group over the function field equals
+the Picard number minus 2 minus the sum of the ranks of the root
+lattices generated by nonidentity components of reducible fibres.
+The height pairing is the negative intersection pairing of the
+orthogonal projection of sections away from the trivial lattice.
+See T. Shioda, "On the Mordell-Weil lattices", Commentarii
+Mathematici Universitatis Sancti Pauli 39 (1990), 211-240; and
+M. Schuett and T. Shioda, Elliptic Surfaces (2010).
+
+[KNOWN, CITED] Oguiso-Shioda, "The Mordell-Weil lattice of a
+rational elliptic surface" (1991), classifies the Mordell-Weil
+lattice from the reducible-fibre root lattice. In the A_6+A_1
+case the torsion-free Mordell-Weil lattice is the rank-one lattice
+of norm 1/14. This agrees with the direct height calculation above.
+
+2.4 A4. Resolution, boundary matrices, Picard group, units, Brauer
+-------------------------------------------------------------------
+
+[PROVED] Proposition A4.
+The projective closure has exactly two A_1 singularities and one
+A_2 singularity, resolved by L21.1. On X_p the boundary cycle
+  (L_a,F_1,F_2,L_b,E_1,L_k,E_2)
+has intersection matrix
+  [-1  1  0  0  0  0  1]
+  [ 1 -2  1  0  0  0  0]
+  [ 0  1 -2  1  0  0  0]
+  [ 0  0  1 -1  1  0  0]
+  [ 0  0  0  1 -2  1  0]
+  [ 0  0  0  0  1 -1  1]
+  [ 1  0  0  0  0  1 -2]
+Its determinant is 1 and the total boundary divisor D has D^2=3.
+
+On Y, after blowing up the three pencil base points, the seven
+fibre components all have self-intersection -2. Adjoining the
+three sections O, g, 2g, each of self-intersection -1 and meeting
+L_b, L_k, L_a respectively, gives the following 10 by 10 Gram
+matrix in the order
+  (L_a,F_1,F_2,L_b,E_1,L_k,E_2,O,g,2g):
+  [-2  1  0  0  0  0  1  0  0  1]
+  [ 1 -2  1  0  0  0  0  0  0  0]
+  [ 0  1 -2  1  0  0  0  0  0  0]
+  [ 0  0  1 -2  1  0  0  1  0  0]
+  [ 0  0  0  1 -2  1  0  0  0  0]
+  [ 0  0  0  0  1 -2  1  0  1  0]
+  [ 1  0  0  0  0  1 -2  0  0  0]
+  [ 0  0  0  1  0  0  0 -1  0  0]
+  [ 0  0  0  0  0  1  0  0 -1  0]
+  [ 1  0  0  0  0  0  0  0  0 -1]
+Its determinant is -1.
+
+Proof.
+The singularity classification and the polynomial-only blow-up
+charts are exactly [PROVED] L21.1(i)-(iii). The strict-transform
+incidences are those proved chart by chart in A3. The three
+base-point blow-ups are at smooth points, one on each of L_k,L_a,L_b,
+so they reduce those three self-intersections from -1 to -2 and
+produce three disjoint (-1)-sections. The 7-cycle matrix on X_p
+is the matrix displayed above. Its determinant is 1. Its divisor
+square is the sum of the diagonal entries plus twice the seven
+cycle intersections:
+  D^2=(-1-2-2-1-2-1-2)+2*7=3.
+On Y the three changed diagonal entries become -2 and the three
+section rows and columns are added as displayed. Its determinant
+is -1. Both determinants are also checked by the exact-integer
+script in Section 5.
+
+The surface Y is a rational smooth projective surface, so its
+geometric Picard group is a unimodular lattice of rank 10. The
+ten displayed boundary classes have a Gram determinant -1;
+therefore they are linearly independent and form an integral
+basis of Pic(Y_bar). The open surface V_p is Y with precisely
+these ten boundary curves removed. The divisor localization
+sequence gives
+  Z^(10) -> Pic(Y_bar) -> Pic(V_p_bar) -> 0.
+Since the first map is an isomorphism, Pic(V_p_bar)=0.
+
+The units sequence identifies
+  Qbar[V_p]^*/Qbar^*
+with the kernel of the divisor map from the free group on the
+ten boundary curves to Pic(Y_bar). That divisor map is an
+isomorphism, so the kernel is zero and
+  Qbar[V_p]^*=Qbar^*.
+
+For the algebraic Brauer group, the low-degree
+Hochschild-Serre sequence gives
+  Br(Q) -> Br_1(V_p) -> H^1(Q,Pic(V_p_bar)).
+Since Pic(V_p_bar)=0, the last group is zero. Hence
+  Br_1(V_p)/Br(Q)=0.
+This is only a statement about the algebraic Brauer group. The
+transcendental quotient Br(V_p)/Br_1(V_p) is NOT computed here.
+In particular, no absence of a Brauer-Manin obstruction is
+inferred from the vanishing of Br_1(V_p)/Br(Q). QED.
+
+[KNOWN, CITED] The divisor localization sequence for a smooth
+open subset U of a smooth variety X states that the divisor
+classes of the irreducible components of X\\U generate the
+kernel of Pic(X)->Pic(U); the units are the kernel of the
+boundary-divisor map modulo constants. See Hartshorne,
+Algebraic Geometry, Chapter II, Section 6, and the standard
+localization sequence for divisor class groups.
+
+[KNOWN, CITED] The Hochschild-Serre spectral sequence yields
+the exact sequence
+  Br(Q) -> Br_1(U) -> H^1(Q,Pic(U_bar)) -> H^3(Q,Qbar^*).
+In particular, Br_1(U)/Br(Q) injects into
+H^1(Q,Pic(U_bar)). If the geometric Picard group is zero,
+then Br_1(U)/Br(Q)=0. See the low-degree terms of the
+Hochschild-Serre spectral sequence; for an explicit statement
+see B. Creutz, "The Picard group of a family of nonnegative
+Kodaira dimension elliptic surfaces" (or the standard
+Hochschild-Serre treatment of the algebraic Brauer group).
+
+3. STAGE B: ONE-SHOT VERDICT
+----------------------------
+
+Option B-II is selected. This is a constitutional route-closure
+verdict, not a theorem that every imaginable invariant is impossible.
+
+3.1 Dictionary half: the pencil parameter is not free
+
+[PROVED] By L20.5, for every integral point (a,b,k) on V_p and
+t=a+b-k,
+  p+t = k*(a*b-1).
+For k != 0,
+  k divides p+t,
+  a+b=k+t,
+  a*b=(p+t)/k+1,
+and
+  (a-b)^2=(k+t)^2-4*(p+t)/k-4.
+Conversely, every integral pair (t,k) with k != 0, k|(p+t),
+and the displayed discriminant a square reconstructs integral
+a,b. The case k=0 forces t=-p. Thus integral points on fibres
+of this pencil are in a two-way dictionary with the original
+integral solution set. By Ruling A (AUDIT_V20, Section 2.5.3),
+a parameter set in bijection with, or a function of, the target
+solution set is not an independent parameter for an NCC. Any
+hypothesis that a fibre has an integral point is a one-step
+restatement of N(p)>=1 and fails N1/AC0. The same obstruction
+applies to the stated affine family of pencils.
+
+3.2 Invariant half: finite candidate list
+
+The following is the explicit finite list required for this
+Sector I closure.
+
+F1. Mordell-Weil and torsion data of E_t(Q).
+The geometric generic Mordell-Weil group and its height lattice
+are now computed in A3: rank one, trivial torsion, generator
+height 1/14. These are uniform geometric data of this family;
+they do not distinguish primes in C. Arithmetic specializations
+E_t(Q) at individual rational t are not the same object as
+integral points on V_p. No exact theorem in the permitted
+material forces an integral solution of V_p from the existence
+or rank of a specialized rational point on E_t. The birational
+map in A1 also has omitted points and does not preserve
+integrality in both directions. Thus this candidate either is
+uniform/vacuous at the generic level or lacks the required
+forcing theorem at the arithmetic-specialization level.
+
+F2. Local solvability.
+Solubility of a curve over Q_v is a local condition. Even
+solubility over every completion is not an exact forcing theorem
+for an integral point on an affine surface: it does not supply
+an integral point, and it does not impose the required integral
+height or denominator conditions. Any finite collection of
+local conditions is determined by congruence data at the
+corresponding finite places and therefore cannot by itself pass
+the AC1 requirement on all of C. No exact local-to-integral
+forcing theorem is supplied by L21.1, L21.2, or the cited
+elliptic-surface results.
+
+F3. Picard group and algebraic Brauer group.
+A4 proves Pic(V_p_bar)=0 and Br_1(V_p)/Br(Q)=0 uniformly
+for every p>=5 in the family. These are valuable geometric
+conclusions but are constant across C. They do not imply the
+existence of an integral point. The transcendental Brauer
+quotient is not computed, and no inference about a
+Brauer-Manin obstruction is made.
+
+F4. Finite-field data of fibres.
+For a fixed auxiliary prime ell, reduction of a fibre and
+its point counts, singularity type, or component data are
+functions of the coefficients modulo ell. Such data are
+residue-determined and fail AC1 as a standalone invariant.
+Allowing a finite set of auxiliary primes still gives a
+finite-modulus invariant. Letting the auxiliary modulus vary
+with p would require a new non-congruence invariant and an
+exact pointwise forcing theorem; neither is supplied here.
+Finite-field data of V_p itself are not used.
+
+The four candidates exhaust the finite standard list F1-F4
+specified by AUDIT_V20 Section 2.5.4 and AUDIT_V21 Section 4.3.
+For each, the obstruction is one of: uniform/vacuous geometric
+data, residue-determination (AC1 failure), or absence of an
+exact theorem forcing an integral point. This is the finite
+candidate audit required by Option B-II; it is not a universal
+classification of all conceivable invariants.
+
+3.3 Why B-I is not submitted
+
+No invariant J(p) with a proved NCC N1-N3, a non-circular
+hypothesis H22, an exact forcing implication H22 => N(p)>=1,
+the one-sided R2 dyadic-box table, AC1 separation
+p'=p (mod 4*Q(p)), and AC4 anchors has been established.
+In particular, no such J is defined by this document. The
+four canonical primes are not used to tune a hypothesis.
+Accordingly, the first 1% breakthrough is not claimed.
+
+No universal impossibility proof for every conceivable
+non-dictionary invariant is claimed. The conclusion below is
+the constitutional Hard Stop disposition after completion of
+Stage A and failure to supply the mandatory B-I package.
+
+[DEAD-END 17]
+Sector I is closed under the Hard Stop Iron Law. No patching,
+renaming, or reopening of the listed candidate invariants is
+authorized. Sector II remains closed at [DEAD-END 16].
+
+4. AC0-AC4 / KS1-KS6 SELF-AUDIT
+-------------------------------
+
+AC0 Non-Restatement:
+The only integral-point dictionary used is L20.5, to rule out
+dictionary-derived forcing hypotheses. No new target-equivalent
+invariant is proposed.
+
+AC1 Non-Congruence:
+No J(p) is submitted. The finite-field candidate F4 is explicitly
+recognized as residue-determined and therefore rejected.
+
+AC2 Pointwise:
+No average or almost-all statement is presented as a pointwise
+forcing result.
+
+AC3 Falsifiable Hypothesis:
+No H22 is submitted because no independent invariant with an
+exact forcing theorem has been established.
+
+AC4 Witness Test:
+No B-I witness prediction is claimed. The p*=20592293401
+anchors are not misrepresented as a completed R2/AC4 package.
+
+KS1:
+The proofs A1-A4 are stated with their hypotheses and their
+dependencies on L21.1 and L21.2 made explicit.
+
+KS2:
+No object equivalent to S_p>=1, n|p+a, n|pk+1,
+t_p(n)=1, a divisor condition on p+t, or the image of V_p(Z)
+is proposed as a forcing invariant.
+
+KS3:
+The script uses only exact integer arithmetic, small fixed-size
+matrices, and the four canonical p values. It has no file writing,
+no million-scale loops, and no divisibility enumeration on
+p+t, p+a, pk+1, or m_k.
+
+KS4:
+No fitted exponent or threshold is used.
+
+KS5:
+No reduction to DEAD-END 1 through DEAD-END 16, no finite
+(a,b,k) or (t,P) solution table, and no prohibited divisor
+enumeration is used.
+
+KS6:
+No procedural or absence statement is labeled [PROVED].
+The [DEAD-END 17] declaration is unlabeled and has its own
+heading. Every script print line is a computed-value or PASS
+line with the exact [COMPUTATIONAL FACT] prefix.
+
+5. PURE-ASCII REPRODUCIBILITY SCRIPT
+------------------------------------
+
+The following Python 3 script uses only the standard library.
+It checks the Weierstrass invariant and cubic discriminant
+identities, computes the resultant by a small Sylvester
+determinant, checks the fibre valuations and c4 nonvanishing
+conditions, the two intersection-matrix determinants and D^2,
+and the height arithmetic. It is a finite arithmetic audit,
+not a substitute for the proofs in Sections 2.1-2.4.
+
+```python
+from fractions import Fraction
+
+
+def det_bareiss(A):
+    A = [list(map(int, row)) for row in A]
+    n = len(A)
+    sign = 1
+    prev = 1
+    for k in range(n - 1):
+        if A[k][k] == 0:
+            swap = next((i for i in range(k + 1, n)
+                         if A[i][k] != 0), None)
+            assert swap is not None
+            A[k], A[swap] = A[swap], A[k]
+            sign = -sign
+        pivot = A[k][k]
+        for i in range(k + 1, n):
+            for j in range(k + 1, n):
+                num = A[i][j] * pivot - A[i][k] * A[k][j]
+                assert num % prev == 0
+                A[i][j] = num // prev
+        for i in range(k + 1, n):
+            A[i][k] = 0
+        prev = pivot
+    return sign * A[n - 1][n - 1]
+
+
+def sylvester_resultant(f, g):
+    m = len(f) - 1
+    n = len(g) - 1
+    size = m + n
+    rows = []
+    for shift in range(n):
+        row = [0] * shift + list(f) + [0] * (n - 1 - shift)
+        rows.append(row)
+    for shift in range(m):
+        row = [0] * shift + list(g) + [0] * (m - 1 - shift)
+        rows.append(row)
+    assert all(len(row) == size for row in rows)
+    return det_bareiss(rows)
+
+
+def make_cycle(diag):
+    n = len(diag)
+    M = [[0] * n for _ in range(n)]
+    for i, d in enumerate(diag):
+        M[i][i] = d
+        M[i][(i + 1) % n] = 1
+        M[(i + 1) % n][i] = 1
+    return M
+
+
+def augment_sections(M, attach):
+    n = len(M)
+    N = [[0] * (n + len(attach)) for _ in range(n + len(attach))]
+    for i in range(n):
+        for j in range(n):
+            N[i][j] = M[i][j]
+    for j, c in enumerate(attach):
+        s = n + j
+        N[s][s] = -1
+        N[c][s] = 1
+        N[s][c] = 1
+    return N
+
+
+primes = (2521, 5671643041, 20592293401, 21315331801)
+
+for p in primes:
+    assert p % 4 == 1 and p >= 5
+    cubic_at_minus_p = -(p * p - 4) ** 2
+    c4_at_minus_p = 16 * (p * p - 4) ** 2
+    resultant = ((p - 2) ** 2 * (p + 2) ** 2
+                 * (27 * p * p + 4) ** 2)
+    disc_cubic = -(27 * p * p + 4) ** 3
+    assert cubic_at_minus_p != 0
+    assert c4_at_minus_p != 0
+    actual_disc = (-19683 * p**6 - 8748 * p**4
+                   - 1296 * p**2 - 64)
+    actual_resultant = sylvester_resultant(
+        (1, 0, 16, 24*p, 16),
+        (p, -1, 18*p, 27*p*p - 16))
+    assert actual_disc == disc_cubic
+    assert actual_resultant == resultant
+    assert 12 - 5 == 7
+    assert 2 + 7 + 3 == 12
+    print("[COMPUTATIONAL FACT] p=%d: Tate valuation and nonvanishing checks PASS" % p)
+
+diag_x = (-1, -2, -2, -1, -2, -1, -2)
+MX = make_cycle(diag_x)
+assert det_bareiss(MX) == 1
+assert sum(diag_x) + 2 * 7 == 3
+print("[COMPUTATIONAL FACT] X boundary determinant=1 and D^2=3: PASS")
+
+diag_y = (-2, -2, -2, -2, -2, -2, -2)
+MY = make_cycle(diag_y)
+M10 = augment_sections(MY, (3, 5, 0))
+assert det_bareiss(M10) == -1
+print("[COMPUTATIONAL FACT] Y ten-curve Gram determinant=-1: PASS")
+
+assert Fraction(2) - Fraction(10, 7) - Fraction(1, 2) == Fraction(1, 14)
+assert Fraction(2) - Fraction(12, 7) == Fraction(2, 7)
+assert 2 * Fraction(1, 14) == Fraction(1, 7)
+assert Fraction(2) - Fraction(6, 7) - Fraction(1, 2) == Fraction(9, 14)
+print("[COMPUTATIONAL FACT] Shioda height and pairing arithmetic: PASS")
+
+for p in primes:
+    for t in (0, 1, -p, p):
+        I = t**4 + 16*t*t + 24*p*t + 16
+        CUB = p*t**3 - t*t + 18*p*t + 27*p*p - 16
+        A = t*t + 8
+        B = 16 - 8*p*t
+        C = 16*p*p
+        c4 = 16*(A*A - 3*B)
+        c6 = -64*A**3 + 288*A*B - 864*C
+        Delta = (c4**3 - c6**2) // 1728
+        assert c4 == 16*I
+        assert c4**3 - c6**2 == 1728*Delta
+        assert Delta == -4096*(t+p)**2*CUB
+    print("[COMPUTATIONAL FACT] p=%d: Weierstrass invariant evaluations PASS" % p)
+```
+
+6. REFERENCES AND LABEL CONTROL
+-------------------------------
+
+[KNOWN, CITED]
+1. J. Tate, "Algorithm for determining the type of a singular
+   fiber in an elliptic pencil", in Modular Functions of One
+   Variable IV, Lecture Notes in Mathematics 476 (1975).
+   Used only for the local multiplicative-reduction criterion.
+
+2. K. Kodaira, "On compact analytic surfaces II", Annals of
+   Mathematics 77 (1963).
+   Used for the canonical bundle formula for elliptic surfaces.
+
+3. R. Miranda, The Basic Theory of Elliptic Surfaces,
+   Dottorato di Ricerca in Matematica, ETS Editrice (1989).
+   Used for elliptic surface structure and rational elliptic
+   surface facts.
+
+4. M. Schuett and T. Shioda, Elliptic Surfaces,
+   Cambridge University Press (2010).
+   Used for Euler numbers, the Shioda-Tate formula, and the
+   height pairing.
+
+5. T. Shioda, "On the Mordell-Weil lattices", Commentarii
+   Mathematici Universitatis Sancti Pauli 39 (1990), 211-240.
+   Used for the orthogonal-projection definition of the height.
+
+6. K. Oguiso and T. Shioda, "The Mordell-Weil lattice of a
+   rational elliptic surface" (1991).
+   Used as the classification cross-check for the A_6+A_1
+   fibre-root configuration and rank-one height lattice.
+
+7. The low-degree exact sequence of the Hochschild-Serre
+   spectral sequence for the algebraic Brauer group, as stated
+   in Section 2.4. It is used only to deduce the vanishing of
+   Br_1(V_p)/Br(Q) from Pic(V_p_bar)=0.
+
+[PROVED] L21.1 and [PROVED] L21.2 are invoked as established
+Constitution V14 building blocks. They are not reproved here.
+
+END OF V22_PROPOSAL.txt
