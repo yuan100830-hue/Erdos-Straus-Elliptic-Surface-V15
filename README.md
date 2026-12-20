@@ -1,8 +1,10 @@
 # Arithmetic Geometry Lemmas for the Erdős–Straus Cubic Surface and Rational Elliptic Pencil (L21.2, L22.1–L22.4)
 
-**DOI:** `10.6084/m9.figshare.35443753` (https://doi.org)  
+**DOI:** `10.6084/m9.figshare.35443753` (https://doi.org/10.6084/m9.figshare.35443753
+)  
 **Verification:** Lean 4 Comparator Verified (0 `sorry`)  
-**License:** CC BY 4.0 (https://creativecommons.org)
+**License:** CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/
+)
 
 ## Overview
 This repository archives the complete mathematical proofs, adversarial referee reports, and formal verification certificates for five arithmetic geometry lemmas (`L21.2`, `L22.1`–`L22.4`) investigating the **Erdős–Straus Conjecture** ($\frac{4}{p} = \frac{1}{x} + \frac{1}{y} + \frac{1}{z}$) over the hardcore residue set $C = \{ p \equiv 2521 \pmod{7560} : (\frac{p}{q}) = +1 \ \forall \text{ odd } q \le \log p \}$, alongside a 17-route architectural obstruction taxonomy.
@@ -24,4 +26,5 @@ All algebraic geometry propositions have passed multi-agent adversarial mathemat
 
 ## Citation
 If you reference these formally verified lemmas or the obstruction taxonomy, please cite:
-> Chen, Y.-A. (2026). *Arithmetic Geometry Lemmas for the Erdős–Straus Cubic Surface and Rational Elliptic Pencil (L21.2, L22.1–L22.4): Formal Verification and Obstruction Taxonomy*. Figshare. https://doi.org
+> Chen, Y.-A. (2026). *Arithmetic Geometry Lemmas for the Erdős–Straus Cubic Surface and Rational Elliptic Pencil (L21.2, L22.1–L22.4): Formal Verification and Obstruction Taxonomy*. Figshare. [https://doi.org](https://doi.org/10.6084/m9.figshare.35443753
+)
