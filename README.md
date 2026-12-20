@@ -26,5 +26,5 @@ All algebraic geometry propositions have passed multi-agent adversarial mathemat
 
 ## Citation
 If you reference these formally verified lemmas or the obstruction taxonomy, please cite:
-> Chen, Y.-A. (2026). *Arithmetic Geometry Lemmas for the Erdős–Straus Cubic Surface and Rational Elliptic Pencil (L21.2, L22.1–L22.4): Formal Verification and Obstruction Taxonomy*. Figshare. [https://doi.org](https://doi.org/10.6084/m9.figshare.35443753
-)
+> Chen, Y.-A. (2026). *Arithmetic Geometry Lemmas for the Erdős–Straus Cubic Surface and Rational Elliptic Pencil (L21.2, L22.1–L22.4): Formal Verification and Obstruction Taxonomy*. Figshare. https://doi.org/10.6084/m9.figshare.35443753
+
